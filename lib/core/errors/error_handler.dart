@@ -1,0 +1,15 @@
+// class ErrorHandler {
+
+
+//   handle(){
+
+//     switch(){}
+
+
+
+//   }
+
+
+
+
+// }
