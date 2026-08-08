@@ -1,4 +1,7 @@
 import 'package:chat_app/core/constants/app_color.dart';
+import 'package:chat_app/core/helper/extentions.dart';
+import 'package:chat_app/core/routes/routes.dart';
+import 'package:chat_app/core/widget/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -34,23 +37,23 @@ class _PointIndecatorAndButtonState extends State<PointIndecatorAndButton> {
         ),
         SizedBox(height: 20.h,),
 
-        ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColor.buttonColor,
-            foregroundColor: AppColor.primaryColor,
-            minimumSize: Size(300.w, 50.h)
-          ),
-          onPressed: () {
+
+
+          AppButton(title: widget.currentPage == 2 ? "Get Started" : "Next", onPressed: () {
             widget.controller.nextPage(
               duration: Duration(milliseconds: 100),
               curve: Curves.linear,
             );
-          },
-          child: Text(
-            widget.currentPage == 2 ? "Get Started" : "Next",
-            style: TextStyle(fontSize: 18.sp),
-          ),
-        ),
+
+            if(widget.currentPage == 2){
+              context.pushNamed(Routes.login);
+            }
+
+
+          },),
+
+
+        
       ],
     );
   }
