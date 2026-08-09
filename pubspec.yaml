@@ -34,20 +34,36 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  # 
+  # use fonts from fonts.google.com 
+  google_fonts: ^8.2.1
+  # determin size 
   flutter_screenutil: ^5.9.3
   # To create first page (splash_Screen)
   flutter_native_splash: ^2.4.8
-  # to save data in local Storage
-  shared_preferences: ^2.5.5
-  # state management
-  flutter_bloc: ^9.1.1
-  # for debendency injuction
-  get_it: ^9.2.1
+  top_snackbar_flutter: ^3.4.0
+  # create onboarding point
+  smooth_page_indicator: ^2.0.1
+  # initialization firebase
+  firebase_core: ^4.13.0
+  # Authantication with firebase
+  firebase_auth: ^6.5.7
+  # storage data
+  cloud_firestore: ^6.8.0
   # to generate model file automaticaly
   json_serializable: ^6.14.1
   json_annotation: ^4.12.0
-  smooth_page_indicator: ^2.0.1
+   # to save data in local Storage
+  shared_preferences: ^2.5.5
+  # state management
+  flutter_bloc: ^9.1.1
+   # for debendency injuction
+  get_it: ^9.2.1
+  # improve performance
+  equatable: ^2.1.0
+  # auto Generate
+  freezed: ^3.2.5
+  freezed_annotation: ^3.1.0
+  build_runner: ^2.15.1
 
 
 dev_dependencies:

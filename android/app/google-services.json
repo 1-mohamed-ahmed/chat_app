@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "398176977988",
+    "project_id": "chat-app-2bffd",
+    "storage_bucket": "chat-app-2bffd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:398176977988:android:9696a691fefbaecaafa811",
+        "android_client_info": {
+          "package_name": "com.example.chat_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPKz2X9wP-qIjvOk1CZki8j0ad4GpnHNc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

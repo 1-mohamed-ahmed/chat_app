@@ -1,5 +1,5 @@
-import 'package:chat_app/core/constants/app_color.dart';
 import 'package:chat_app/core/routes/app_routes.dart';
+import 'package:chat_app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,11 +17,7 @@ class ChatApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'chat app',
 
-          theme: ThemeData(
-            scaffoldBackgroundColor: AppColor.primaryColor,
-
-            
-          ),
+          theme:AppTheme.lightMode,
 
           initialRoute: AppRoutes.initialRoute,
           onGenerateRoute: AppRoutes.onGenerateRoute,

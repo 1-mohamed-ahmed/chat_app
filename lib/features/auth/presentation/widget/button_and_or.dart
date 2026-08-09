@@ -1,36 +1,42 @@
+import 'package:chat_app/core/theme/app_theme.dart';
 import 'package:chat_app/core/widget/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ButtonAndOr extends StatelessWidget {
   final Function()? onPressed;
-  const ButtonAndOr({super.key, this.onPressed});
+  final String title;
+  final String titleButton;
+  final bool? isLoading;
+  const ButtonAndOr({
+    super.key,
+    this.onPressed,
+    required this.title,
+    required this.titleButton,
+    this.isLoading,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AppButton(title: "SIGN IN", onPressed: onPressed),
+        AppButton(
+          title: titleButton,
+          onPressed: onPressed,
+          isLoading: isLoading,
+        ),
         SizedBox(height: 20.h),
         Row(
           children: [
             Expanded(
-              child: Divider(
-                color: Color.fromARGB(255, 65, 104, 134),
-
-                thickness: 2.5,
-              ),
+              child: Divider(color: AppTheme.primaryColor, thickness: 1),
             ),
             Text(
-              " Or Sign in with ",
-              style: TextStyle(color: Colors.white, fontSize: 17.sp),
+              title,
+              style:Theme.of(context).textTheme.bodyLarge,
             ),
             Expanded(
-              child: Divider(
-                color: Color(0xFF416886),
-
-                thickness: 2.5,
-              ),
+              child: Divider(color: AppTheme.primaryColor, thickness: 1),
             ),
           ],
         ),
