@@ -1,67 +1,47 @@
-import 'package:chat_app/core/constants/app_color.dart';
-import 'package:chat_app/core/constants/app_images.dart';
+import 'package:chat_app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SocialIconAndSignup extends StatelessWidget {
   final void Function()? onTapGoogle;
-  final void Function()? onTapFacebook;
+  final String title;
+  final String pageTitle;
+  final void Function()? onTapSignup;
 
-  const SocialIconAndSignup({super.key, this.onTapGoogle, this.onTapFacebook});
+  const SocialIconAndSignup({
+    super.key,
+    this.onTapGoogle,
+    this.onTapSignup,
+    required this.title,
+    required this.pageTitle,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Row(
-          spacing: 15,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            socialIcon(
-              image: Image.asset(
-                AppImages.googleIcon,
-                width: 38.w,
-                height: 38.h,
-              ),
-              onTap: onTapGoogle,
+        SizedBox(height: 25.h),
+        InkWell(
+          onTap: onTapSignup,
+          child: RichText(
+            text: TextSpan(
+              children: [
+                TextSpan(
+                  text: title,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                TextSpan(
+                  text: pageTitle,
+                  style: TextStyle(
+                    color: AppTheme.primaryColor,
+                    fontSize: 16.sp,
+                  ),
+                ),
+              ],
             ),
-            socialIcon(
-              image: Image.asset(
-                AppImages.facebookIcon,
-                width: 38.w,
-                height: 38.h,
-              ),
-              onTap: onTapFacebook,
-            ),
-          ],
+          ),
         ),
-
-        SizedBox(height: 25.h,),
-        RichText(text: TextSpan(
-          children: [
-            TextSpan(text: "Do not have an account? ",style: TextStyle(color: Color(0xFFf2f2fa))),
-            TextSpan(text: "Sign Up" , style: TextStyle(color: AppColor.buttonColor , fontSize: 16.sp)),
-          ]
-        ),)
       ],
-    );
-  }
-
-  Widget socialIcon({required Image image, void Function()? onTap}) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        alignment: Alignment.center,
-        width: 80.w,
-        height: 60.h,
-        decoration: BoxDecoration(
-          color: Color(0xFF043245),
-          borderRadius: BorderRadius.circular(15.r),
-          border: Border.all(color: Color(0xFF416886)),
-        ),
-
-        child: Align(child: image),
-      ),
     );
   }
 }

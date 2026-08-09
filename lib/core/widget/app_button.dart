@@ -1,25 +1,31 @@
-import 'package:chat_app/core/constants/app_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppButton extends StatelessWidget {
   final void Function()? onPressed;
   final String title;
-  const AppButton({super.key, this.onPressed, required this.title});
+  final Color? backgroundColor;
+  final bool? isLoading;
+  const AppButton({
+    super.key,
+    this.onPressed,
+    required this.title,
+    this.backgroundColor,
+    this.isLoading,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColor.buttonColor,
-            foregroundColor: AppColor.primaryColor,
-            minimumSize: Size(300.w, 50.h)
-          ),
-          onPressed: onPressed,
-          child: Text(
-            title,
-            style: TextStyle(fontSize: 18.sp),
-          ),
-        );
+      style: Theme.of(context).elevatedButtonTheme.style?.copyWith(
+        minimumSize: WidgetStateProperty.all(const Size(300, 50)),
+      ),
+      onPressed: onPressed,
+      child: isLoading == true
+          ? CircularProgressIndicator(
+            color: Colors.white,
+          )
+          : Text(title, style: TextStyle(fontSize: 18.sp)),
+    );
   }
 }
