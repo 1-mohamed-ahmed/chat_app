@@ -50,7 +50,7 @@ class SignUpFailure extends AuthState {
 
 
 
-// signin state 
+// verify Email state 
 
 class VerifyLoadingState extends AuthState {
   const VerifyLoadingState();
@@ -82,6 +82,23 @@ class ResetPasswordSuccess extends AuthState {
 class ResetPasswordFailure extends AuthState {
   final String message;
   const ResetPasswordFailure({required this.message});
+  @override
+  List<Object?> get props =>[message];
+}
+
+
+// Resed Email state 
+
+class ResendEmailLoading extends AuthState {
+  const ResendEmailLoading();
+}
+class ResendEmailSuccess extends AuthState {
+  const ResendEmailSuccess();
+}
+
+class ResendEmailFailure extends AuthState {
+  final String message;
+  const ResendEmailFailure({required this.message});
   @override
   List<Object?> get props =>[message];
 }

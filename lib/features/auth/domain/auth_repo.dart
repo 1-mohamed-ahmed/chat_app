@@ -6,5 +6,6 @@ abstract class AuthRepo {
   Future<ApiResult<User?>> registerWithEmailAndPassword(String email, String password , String name);
   Future<ApiResult<UserModel?>> verifyEmail(String email);
   Future<ApiResult<void>> resetPassword(String email);
-  Future<void> logout();
+  Future<ApiResult<void>?> logout();
+   Future<ApiResult<void>?> resendEmail();
 }

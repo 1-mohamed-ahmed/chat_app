@@ -16,7 +16,7 @@ class AuthCubit extends Cubit<AuthState> {
   final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-  Future<void> signInWithEmailAndPassword() async  {
+  Future<void> signInWithEmailAndPassword() async {
     if (isClosed) return;
     if (!formKey.currentState!.validate()) {
       return;
@@ -27,8 +27,6 @@ class AuthCubit extends Cubit<AuthState> {
         emailController.text,
         passwordController.text,
       );
-
-        
 
       response.when(
         success: (userModel) {
@@ -51,7 +49,7 @@ class AuthCubit extends Cubit<AuthState> {
       final response = await _authRepo.registerWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text,
-        nameController.text.trim()
+        nameController.text.trim(),
       );
       response.when(
         success: (userModel) {
@@ -67,25 +65,34 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> verifyEmail() async {
     if (isClosed) return;
 
-      emit(VerifyLoadingState());
-      final response = await _authRepo.verifyEmail(
-        emailController.text.trim(),
-      );
-      response.when(
-        success: (userModel) {
-          emit(VerifySuccess(user:  userModel));
-        },
-        failure: (errorMessage) {
-          emit(VerifyFailure(message: errorMessage.message.toString()));
-        },
-      );
-
-
-
+    emit(VerifyLoadingState());
+    final response = await _authRepo.verifyEmail(emailController.text.trim());
+    response.when(
+      success: (userModel) {
+        emit(VerifySuccess(user: userModel));
+      },
+      failure: (errorMessage) {
+        emit(VerifyFailure(message: errorMessage.message.toString()));
+      },
+    );
   }
 
-  // reset Password 
-Future<void> resetPassword() async {
+  Future<void> resendEmailToVerified() async {
+    if (isClosed) return;
+    emit(ResendEmailLoading());
+    final response = await _authRepo.resendEmail();
+    response?.when(
+      success: (userModel) {
+        emit(ResendEmailSuccess());
+      },
+      failure: (errorMessage) {
+        emit(ResendEmailFailure(message: errorMessage.message.toString()));
+      },
+    );
+  }
+
+  // reset Password
+  Future<void> resetPassword() async {
     if (isClosed) return;
     if (!formKey.currentState!.validate()) {
       return;
@@ -105,11 +112,6 @@ Future<void> resetPassword() async {
       );
     }
   }
-
-
-
-
-
 
   @override
   Future<void> close() {

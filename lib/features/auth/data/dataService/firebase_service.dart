@@ -93,9 +93,16 @@ class FirebaseService {
     await _firebaseAuth.sendPasswordResetEmail(email: email);
   }
 
+  // logout from app without delete account
+
   Future<void> logout()async{
     await _firebaseAuth.signOut();
   }
+
+  Future<void> resendEmail()async{
+    await _firebaseAuth.currentUser!.sendEmailVerification();
+  }
+
 
 
 }

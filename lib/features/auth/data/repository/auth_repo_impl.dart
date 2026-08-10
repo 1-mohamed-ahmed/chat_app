@@ -98,8 +98,19 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   @override
-  Future<void> logout() async {
-    await _firebaseService.logout();
+  Future<ApiResult<void>?> logout() async {
+    try{
+      await _firebaseService.logout();
+      return ApiResult.success(null) ;
+    
+    }on FirebaseAuthException catch (error) {
+      final message = ErrorHandler.handle(error);
+      return ApiResult.failure(message);
+    } catch (e) {
+      return ApiResult.failure(
+        FirebaseErrorModel.fromUnknown(errorMessage: e.toString()),
+      );
+    }
   }
 
   @override
@@ -116,4 +127,27 @@ class AuthRepoImpl extends AuthRepo {
       );
     }
   }
-}
+
+@override
+ Future<ApiResult<void>?> resendEmail()async{
+
+    try{
+      await _firebaseService.resendEmail();
+      return ApiResult.success(null) ;
+    
+    }on FirebaseAuthException catch (error) {
+      final message = ErrorHandler.handle(error);
+      return ApiResult.failure(message);
+    } catch (e) {
+      return ApiResult.failure(
+        FirebaseErrorModel.fromUnknown(errorMessage: e.toString()),
+      );
+    }
+  }
+
+
+
+
+ }
+
+

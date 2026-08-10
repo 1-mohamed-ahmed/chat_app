@@ -1,9 +1,9 @@
 import 'package:chat_app/core/helper/extentions.dart';
 import 'package:chat_app/core/routes/routes.dart';
 import 'package:chat_app/core/theme/app_theme.dart';
-import 'package:chat_app/core/widget/app_button.dart';
 import 'package:chat_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:chat_app/features/auth/presentation/cubit/auth_state.dart';
+import 'package:chat_app/features/auth/presentation/widget/verify_email_buttons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -39,6 +39,19 @@ class VerifyEmailScreen extends StatelessWidget {
             }
 
             if (state is VerifyFailure) {
+              showTopSnackBar(
+                Overlay.of(context),
+                CustomSnackBar.error(message: state.message),
+              );
+            }
+            if (state is ResendEmailSuccess) {
+              showTopSnackBar(
+                Overlay.of(context),
+                CustomSnackBar.success(message: "Verification email resent successfully"),
+              );
+            }
+
+            if (state is ResendEmailFailure) {
               showTopSnackBar(
                 Overlay.of(context),
                 CustomSnackBar.error(message: state.message),
@@ -82,28 +95,17 @@ class VerifyEmailScreen extends StatelessWidget {
 
                 SizedBox(height: 40.h),
 
-                AppButton(
-                  isLoading: state is VerifyLoadingState,
-                  onPressed: () {
+                VerifyEmailButtons(
+                  emailVerifiedOnPressed: (){
                     context.read<AuthCubit>().verifyEmail();
                   },
-                  title: 'I Verified My Email',
+                  emailVerifiedloading:state is VerifyLoadingState ,
+                  resendEmailloading: state is ResendEmailLoading,
+                  resendOnPressed: (){
+                    context.read<AuthCubit>().resendEmailToVerified();
+                  },
                 ),
 
-                SizedBox(height: 15.h),
-
-                // TextButton(
-                //   onPressed: state is VerifyLoadingState
-                //       ? null
-                //       : () {
-                //           context
-                //               .read<AuthCubit>()
-                //               .resendVerificationEmail();
-                //         },
-                //   child: const Text(
-                //     'Resend Verification Email',
-                //   ),
-                // ),
               ],
             );
           },

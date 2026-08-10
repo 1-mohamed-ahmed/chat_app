@@ -1,3 +1,5 @@
+import 'package:chat_app/core/errors/error_model.dart';
+import 'package:chat_app/core/networking/api_result.dart';
 import 'package:chat_app/features/auth/data/model/user_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -23,18 +25,20 @@ class FirestoreService {
         .doc(id)
         .get();
 
-    if (doc.exists) {
+
+  if (!doc.exists || doc.data() == null) {
+    return null;
+  }
+
+
       return UserModel.fromMap(doc.data() as Map<String, dynamic>);
-    } else {
-      return null;
-    }
   }
 
   Future<void> updateUserOnlineState(String userId, bool isOnline) async {
     try {
       await _firebaseFirestore.collection(_collectionName).doc(userId).update({
         "isOnline": isOnline,
-        "lastSeen": DateTime.now().microsecondsSinceEpoch,
+        "lastSeen": Timestamp.now(),
       });
     } catch (e) {
       throw Exception("Failed to update user :${e.toString}");
@@ -45,7 +49,9 @@ class FirestoreService {
     try {
       await _firebaseFirestore.collection(_collectionName).doc(userId).delete();
     } catch (e) {
-      throw Exception("Failed to delete account : ${e.toString()}");
+      throw ApiResult.failure(
+        FirebaseErrorModel.fromUnknown(errorMessage: e.toString()),
+      );
     }
   }
 }
